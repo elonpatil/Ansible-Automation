@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <title>Linux Health Report</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 35px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: white;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        .server {
+            margin-top: 30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Linux Server Health Report</h1>
+
+
+{% for host in groups['linux'] %}
+
+<div class="server">
+
+    <!-- ================================================= -->
+    <!-- SERVER INFORMATION -->
+    <!-- ================================================= -->
+
+    <h2>
+        Server: {{ hostvars[host]['health_hostname'] }}
+    </h2>
+
+    <table>
+
+        <tr>
+            <th>Operating System</th>
+            <td>{{ hostvars[host]['health_os'] }}</td>
+        </tr>
+
+        <tr>
+            <th>Kernel</th>
+            <td>{{ hostvars[host]['health_kernel'] }}</td>
+        </tr>
+
+        <tr>
+            <th>CPU Usage</th>
+            <td>{{ hostvars[host]['health_cpu_usage'] }}%</td>
+        </tr>
+
+        <tr>
+            <th>Memory Usage</th>
+            <td>{{ hostvars[host]['health_memory_usage'] }}%</td>
+        </tr>
+
+        <tr>
+            <th>Total Memory</th>
+            <td>{{ hostvars[host]['health_memory_total_mb'] }} MB</td>
+        </tr>
+
+        <tr>
+            <th>Used Memory</th>
+            <td>{{ hostvars[host]['health_memory_used_mb'] }} MB</td>
+        </tr>
+
+        <tr>
+            <th>Free Memory</th>
+            <td>{{ hostvars[host]['health_memory_free_mb'] }} MB</td>
+        </tr>
+
+        <tr>
+            <th>Uptime</th>
+            <td>
+                {{ hostvars[host]['health_uptime_days'] }} days,
+                {{ hostvars[host]['health_uptime_hours'] }} hours,
+                {{ hostvars[host]['health_uptime_minutes'] }} minutes
+            </td>
+        </tr>
+
+        <tr>
+            <th>Zombie Processes</th>
+            <td>{{ hostvars[host]['health_zombies'] }}</td>
+        </tr>
+
+    </table>
+
+
+    <!-- ================================================= -->
+    <!-- DISK USAGE -->
+    <!-- ================================================= -->
+
+    <h2>Disk Usage</h2>
+
+    <table>
+
+        <tr>
+            <th>Filesystem</th>
+            <th>Size</th>
+            <th>Used</th>
+            <th>Available</th>
+            <th>Usage</th>
+            <th>Mount Point</th>
+        </tr>
+
+        {% for disk in hostvars[host]['health_disk'] %}
+
+        {% set disk_fields = disk.split() %}
+
+        <tr>
+
+            <td>{{ disk_fields[0] }}</td>
+
+            <td>{{ disk_fields[1] }}</td>
+
+            <td>{{ disk_fields[2] }}</td>
+
+            <td>{{ disk_fields[3] }}</td>
+
+            <td>{{ disk_fields[4] }}</td>
+
+            <td>{{ disk_fields[5:] | join(' ') }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <!-- ================================================= -->
+    <!-- MOUNT POINTS -->
+    <!-- ================================================= -->
+
+    <h2>Mount Points</h2>
+
+    <table>
+
+        <tr>
+            <th>Mount Information</th>
+        </tr>
+
+        {% for mount in hostvars[host]['health_mounts'] %}
+
+        <tr>
+            <td>{{ mount }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <!-- ================================================= -->
+    <!-- FAILED SERVICES -->
+    <!-- ================================================= -->
+
+    <h2>Failed Services</h2>
+
+    {% if hostvars[host]['health_failed_services'] | length == 0 %}
+
+        <p>No failed services detected.</p>
+
+    {% else %}
+
+        <table>
+
+            <tr>
+                <th>Failed Service</th>
+            </tr>
+
+            {% for service in hostvars[host]['health_failed_services'] %}
+
+            <tr>
+                <td>{{ service }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+
+</body>
+</html>

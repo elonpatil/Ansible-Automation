@@ -1,0 +1,159 @@
+---
+- name: Linux Health Check
+  hosts: linux
+  gather_facts: true
+
+  tasks:
+
+    # ============================================================
+    # BASIC SYSTEM INFORMATION
+    # ============================================================
+
+    - name: Collect basic system information
+      ansible.builtin.set_fact:
+        health_hostname: "{{ ansible_hostname }}"
+        health_os: "{{ ansible_distribution }} {{ ansible_distribution_version }}"
+        health_kernel: "{{ ansible_kernel }}"
+
+    # ============================================================
+    # UPTIME
+    # ============================================================
+
+    - name: Calculate uptime
+      ansible.builtin.set_fact:
+        health_uptime_days: "{{ (ansible_uptime_seconds / 86400) | int }}"
+        health_uptime_hours: "{{ ((ansible_uptime_seconds % 86400) / 3600) | int }}"
+        health_uptime_minutes: "{{ ((ansible_uptime_seconds % 3600) / 60) | int }}"
+
+    # ============================================================
+    # CPU
+    # ============================================================
+
+    - name: Collect CPU idle percentage
+      ansible.builtin.shell: |
+        top -bn1 | awk -F',' '/Cpu\(s\)/ {
+          for (i=1; i<=NF; i++) {
+            if ($i ~ /id/) {
+              gsub(/[^0-9.]/, "", $i)
+              print $i
+              exit
+            }
+          }
+        }'
+      register: cpu_idle
+      changed_when: false
+
+    - name: Calculate CPU usage percentage
+      ansible.builtin.set_fact:
+        health_cpu_usage: "{{ (100 - (cpu_idle.stdout | float)) | round(2) }}"
+
+    # ============================================================
+    # MEMORY
+    # ============================================================
+
+    - name: Collect memory information
+      ansible.builtin.command: free -m
+      register: memory_result
+      changed_when: false
+
+    - name: Extract memory values
+      ansible.builtin.set_fact:
+        health_memory_total_mb: "{{ memory_result.stdout_lines[1].split()[1] | int }}"
+        health_memory_used_mb: "{{ memory_result.stdout_lines[1].split()[2] | int }}"
+        health_memory_free_mb: "{{ memory_result.stdout_lines[1].split()[3] | int }}"
+
+    - name: Calculate memory usage percentage
+      ansible.builtin.set_fact:
+        health_memory_usage: >-
+          {{
+            (
+              (health_memory_used_mb | float)/ (health_memory_total_mb | float) * 100
+            ) | round(2)
+          }}
+
+    # ============================================================
+    # DISK USAGE
+    # ============================================================
+
+    - name: Collect disk usage
+      ansible.builtin.command: df -hP
+      register: disk_result
+      changed_when: false
+
+    - name: Store disk information
+      ansible.builtin.set_fact:
+        health_disk: "{{ disk_result.stdout_lines[1:] }}"
+
+    # ============================================================
+    # MOUNT POINTS
+    # ============================================================
+
+    - name: Collect mounted filesystems
+      ansible.builtin.command: findmnt
+      register: mount_result
+      changed_when: false
+      failed_when: false
+
+    - name: Store mount information
+      ansible.builtin.set_fact:
+        health_mounts: "{{ mount_result.stdout_lines }}"
+
+    # ============================================================
+    # FAILED SERVICES
+    # ============================================================
+
+    - name: Collect failed systemd services
+      ansible.builtin.command: systemctl --failed --no-legend
+      register: failed_services
+      changed_when: false
+      failed_when: false
+
+    - name: Store failed service information
+      ansible.builtin.set_fact:
+        health_failed_services: "{{ failed_services.stdout_lines }}"
+
+    # ============================================================
+    # ZOMBIE PROCESSES
+    # ============================================================
+
+    - name: Count zombie processes
+      ansible.builtin.shell: |
+        ps -eo stat | awk '$1 ~ /^Z/ {count++} END {print count+0}'
+      register: zombie_count
+      changed_when: false
+
+    - name: Store zombie process count
+      ansible.builtin.set_fact:
+        health_zombies: "{{ zombie_count.stdout | int }}"
+
+    # ============================================================
+    # DISPLAY NORMALIZED HEALTH DATA
+    # ============================================================
+
+    - name: Display normalized health data
+      ansible.builtin.debug:
+        msg:
+          hostname: "{{ health_hostname }}"
+          operating_system: "{{ health_os }}"
+          kernel: "{{ health_kernel }}"
+          cpu_usage_percent: "{{ health_cpu_usage }}"
+          memory_total_mb: "{{ health_memory_total_mb }}"
+          memory_used_mb: "{{ health_memory_used_mb }}"
+          memory_free_mb: "{{ health_memory_free_mb }}"
+          memory_usage_percent: "{{ health_memory_usage }}"
+          uptime: >-
+            {{ health_uptime_days }} days,
+            {{ health_uptime_hours }} hours,
+            {{ health_uptime_minutes }} minutes
+          zombie_processes: "{{ health_zombies }}"
+
+    # ============================================================
+    # GENERATE HTML HEALTH REPORT
+    # ============================================================
+
+    - name: Generate HTML health report
+      ansible.builtin.template:
+        src: /home/mayur/Projects/Ansible/Linux-HealthCheck/templates/health_report.html.j2
+        dest: "/home/mayur/Projects/Ansible/Linux-HealthCheck/reports/linux_health_report.html"
+      delegate_to: localhost
+      run_once: true

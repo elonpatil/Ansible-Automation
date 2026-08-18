@@ -1,0 +1,18 @@
+# Generated reports
+reports/*.html
+reports/*.csv
+reports/*.xlsx
+
+# Ansible temporary files
+*.retry
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Sensitive files
+*.vault.yml
+

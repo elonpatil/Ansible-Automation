@@ -1,0 +1,26 @@
+---
+- name: check CPU and memory utilization. 
+  hosts: linux
+  gather_facts: true
+
+  tasks:
+    
+    - name: Collect CPU infiormation. 
+      ansible.builtin.shell: 
+        top -bn1 | grep "Cpu(s)" 
+      register: cpu_result
+      changed_when: false
+
+    - name: collect free space
+      ansible.builtin.command: 
+        free -m
+      register: memory_result
+      changed_when: false 
+
+    - name: Display CPU informatiion
+      ansible.builtin.debug: 
+        var: cpu_result.stdout 
+
+    - name: Display memory informatio
+      ansible.builtin.debug:
+        var: memory_result.stdout    

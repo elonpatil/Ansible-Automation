@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <title>Linux Health Report</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 35px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: white;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        .server {
+            margin-top: 30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Linux Server Health Report</h1>
+
+
+
+<div class="server">
+
+    <!-- ================================================= -->
+    <!-- SERVER INFORMATION -->
+    <!-- ================================================= -->
+
+    <h2>
+        Server: ubuntu01
+    </h2>
+
+    <table>
+
+        <tr>
+            <th>Operating System</th>
+            <td>Ubuntu 22.04</td>
+        </tr>
+
+        <tr>
+            <th>Kernel</th>
+            <td>5.15.0-186-generic</td>
+        </tr>
+
+        <tr>
+            <th>CPU Usage</th>
+            <td>0.0%</td>
+        </tr>
+
+        <tr>
+            <th>Memory Usage</th>
+            <td>8.51%</td>
+        </tr>
+
+        <tr>
+            <th>Total Memory</th>
+            <td>1963 MB</td>
+        </tr>
+
+        <tr>
+            <th>Used Memory</th>
+            <td>167 MB</td>
+        </tr>
+
+        <tr>
+            <th>Free Memory</th>
+            <td>927 MB</td>
+        </tr>
+
+        <tr>
+            <th>Uptime</th>
+            <td>
+                0 days,
+                6 hours,
+                3 minutes
+            </td>
+        </tr>
+
+        <tr>
+            <th>Zombie Processes</th>
+            <td>0</td>
+        </tr>
+
+    </table>
+
+
+    <!-- ================================================= -->
+    <!-- DISK USAGE -->
+    <!-- ================================================= -->
+
+    <h2>Disk Usage</h2>
+
+    <table>
+
+        <tr>
+            <th>Filesystem</th>
+            <th>Size</th>
+            <th>Used</th>
+            <th>Available</th>
+            <th>Usage</th>
+            <th>Mount Point</th>
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>tmpfs</td>
+
+            <td>197M</td>
+
+            <td>980K</td>
+
+            <td>196M</td>
+
+            <td>1%</td>
+
+            <td>/run</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>/dev/sda1</td>
+
+            <td>39G</td>
+
+            <td>2.2G</td>
+
+            <td>37G</td>
+
+            <td>6%</td>
+
+            <td>/</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>tmpfs</td>
+
+            <td>982M</td>
+
+            <td>0</td>
+
+            <td>982M</td>
+
+            <td>0%</td>
+
+            <td>/dev/shm</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>tmpfs</td>
+
+            <td>5.0M</td>
+
+            <td>0</td>
+
+            <td>5.0M</td>
+
+            <td>0%</td>
+
+            <td>/run/lock</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>vagrant</td>
+
+            <td>202G</td>
+
+            <td>120G</td>
+
+            <td>83G</td>
+
+            <td>60%</td>
+
+            <td>/vagrant</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>tmpfs</td>
+
+            <td>197M</td>
+
+            <td>4.0K</td>
+
+            <td>197M</td>
+
+            <td>1%</td>
+
+            <td>/run/user/1000</td>
+
+        </tr>
+
+        
+    </table>
+
+
+    <!-- ================================================= -->
+    <!-- MOUNT POINTS -->
+    <!-- ================================================= -->
+
+    <h2>Mount Points</h2>
+
+    <table>
+
+        <tr>
+            <th>Mount Information</th>
+        </tr>
+
+        
+        <tr>
+            <td>TARGET                                        SOURCE                 FSTYPE      OPTIONS</td>
+        </tr>
+
+        
+        <tr>
+            <td>/                                             /dev/sda1              ext4        rw,relatime,discard,errors=remount-ro</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/sys                                        sysfs                  sysfs       rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/kernel/security                      securityfs             securityfs  rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/fs/cgroup                            cgroup2                cgroup2     rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/fs/pstore                            pstore                 pstore      rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/fs/bpf                               bpf                    bpf         rw,nosuid,nodev,noexec,relatime,mode=700</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/kernel/debug                         debugfs                debugfs     rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/kernel/tracing                       tracefs                tracefs     rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/fs/fuse/connections                  fusectl                fusectl     rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ └─/sys/kernel/config                        configfs               configfs    rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/proc                                       proc                   proc        rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ └─/proc/sys/fs/binfmt_misc                  systemd-1              autofs      rw,relatime,fd=29,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=15285</td>
+        </tr>
+
+        
+        <tr>
+            <td>│   └─/proc/sys/fs/binfmt_misc                binfmt_misc            binfmt_misc rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/dev                                        udev                   devtmpfs    rw,nosuid,relatime,size=984692k,nr_inodes=246173,mode=755,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/dev/pts                                  devpts                 devpts      rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/dev/shm                                  tmpfs                  tmpfs       rw,nosuid,nodev,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/dev/hugepages                            hugetlbfs              hugetlbfs   rw,relatime,pagesize=2M</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ └─/dev/mqueue                               mqueue                 mqueue      rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/run                                        tmpfs                  tmpfs       rw,nosuid,nodev,noexec,relatime,size=201104k,mode=755,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/run/lock                                 tmpfs                  tmpfs       rw,nosuid,nodev,noexec,relatime,size=5120k,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/run/credentials/systemd-sysusers.service none                   ramfs       ro,nosuid,nodev,noexec,relatime,mode=700</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/run/snapd/ns                             tmpfs[/snapd/ns]       tmpfs       rw,nosuid,nodev,noexec,relatime,size=201104k,mode=755,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ │ └─/run/snapd/ns/lxd.mnt                   nsfs[mnt:[4026532203]] nsfs        rw</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ └─/run/user/1000                            tmpfs                  tmpfs       rw,nosuid,nodev,relatime,size=201100k,nr_inodes=50275,mode=700,uid=1000,gid=1000,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/snap/core22/2411                           /dev/loop0             squashfs    ro,nodev,relatime,errors=continue</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/snap/lxd/40115                             /dev/loop1             squashfs    ro,nodev,relatime,errors=continue</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/snap/lxd/40338                             /dev/loop2             squashfs    ro,nodev,relatime,errors=continue</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/snap/snapd/27591                           /dev/loop3             squashfs    ro,nodev,relatime,errors=continue</td>
+        </tr>
+
+        
+        <tr>
+            <td>└─/vagrant                                    vagrant                vboxsf      rw,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>  └─/vagrant                                  vagrant                vboxsf      rw,relatime</td>
+        </tr>
+
+        
+    </table>
+
+
+    <!-- ================================================= -->
+    <!-- FAILED SERVICES -->
+    <!-- ================================================= -->
+
+    <h2>Failed Services</h2>
+
+    
+        <p>No failed services detected.</p>
+
+    
+</div>
+
+
+<div class="server">
+
+    <!-- ================================================= -->
+    <!-- SERVER INFORMATION -->
+    <!-- ================================================= -->
+
+    <h2>
+        Server: debian01
+    </h2>
+
+    <table>
+
+        <tr>
+            <th>Operating System</th>
+            <td>Debian 12</td>
+        </tr>
+
+        <tr>
+            <th>Kernel</th>
+            <td>6.1.0-51-amd64</td>
+        </tr>
+
+        <tr>
+            <th>CPU Usage</th>
+            <td>0.0%</td>
+        </tr>
+
+        <tr>
+            <th>Memory Usage</th>
+            <td>12.35%</td>
+        </tr>
+
+        <tr>
+            <th>Total Memory</th>
+            <td>1967 MB</td>
+        </tr>
+
+        <tr>
+            <th>Used Memory</th>
+            <td>243 MB</td>
+        </tr>
+
+        <tr>
+            <th>Free Memory</th>
+            <td>1688 MB</td>
+        </tr>
+
+        <tr>
+            <th>Uptime</th>
+            <td>
+                0 days,
+                6 hours,
+                2 minutes
+            </td>
+        </tr>
+
+        <tr>
+            <th>Zombie Processes</th>
+            <td>0</td>
+        </tr>
+
+    </table>
+
+
+    <!-- ================================================= -->
+    <!-- DISK USAGE -->
+    <!-- ================================================= -->
+
+    <h2>Disk Usage</h2>
+
+    <table>
+
+        <tr>
+            <th>Filesystem</th>
+            <th>Size</th>
+            <th>Used</th>
+            <th>Available</th>
+            <th>Usage</th>
+            <th>Mount Point</th>
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>udev</td>
+
+            <td>962M</td>
+
+            <td>0</td>
+
+            <td>962M</td>
+
+            <td>0%</td>
+
+            <td>/dev</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>tmpfs</td>
+
+            <td>197M</td>
+
+            <td>456K</td>
+
+            <td>197M</td>
+
+            <td>1%</td>
+
+            <td>/run</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>/dev/sda1</td>
+
+            <td>98G</td>
+
+            <td>1.9G</td>
+
+            <td>92G</td>
+
+            <td>2%</td>
+
+            <td>/</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>tmpfs</td>
+
+            <td>984M</td>
+
+            <td>0</td>
+
+            <td>984M</td>
+
+            <td>0%</td>
+
+            <td>/dev/shm</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>tmpfs</td>
+
+            <td>5.0M</td>
+
+            <td>0</td>
+
+            <td>5.0M</td>
+
+            <td>0%</td>
+
+            <td>/run/lock</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>vagrant</td>
+
+            <td>202G</td>
+
+            <td>120G</td>
+
+            <td>83G</td>
+
+            <td>60%</td>
+
+            <td>/vagrant</td>
+
+        </tr>
+
+        
+        
+        <tr>
+
+            <td>tmpfs</td>
+
+            <td>197M</td>
+
+            <td>0</td>
+
+            <td>197M</td>
+
+            <td>0%</td>
+
+            <td>/run/user/1000</td>
+
+        </tr>
+
+        
+    </table>
+
+
+    <!-- ================================================= -->
+    <!-- MOUNT POINTS -->
+    <!-- ================================================= -->
+
+    <h2>Mount Points</h2>
+
+    <table>
+
+        <tr>
+            <th>Mount Information</th>
+        </tr>
+
+        
+        <tr>
+            <td>TARGET                                                  SOURCE      FSTYPE      OPTIONS</td>
+        </tr>
+
+        
+        <tr>
+            <td>/                                                       /dev/sda1   ext4        rw,relatime,discard,errors=remount-ro</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/sys                                                  sysfs       sysfs       rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/kernel/security                                securityfs  securityfs  rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/fs/cgroup                                      cgroup2     cgroup2     rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/fs/pstore                                      pstore      pstore      rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/fs/bpf                                         bpf         bpf         rw,nosuid,nodev,noexec,relatime,mode=700</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/kernel/debug                                   debugfs     debugfs     rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/kernel/tracing                                 tracefs     tracefs     rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/sys/fs/fuse/connections                            fusectl     fusectl     rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ └─/sys/kernel/config                                  configfs    configfs    rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/proc                                                 proc        proc        rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ └─/proc/sys/fs/binfmt_misc                            systemd-1   autofs      rw,relatime,fd=30,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=12749</td>
+        </tr>
+
+        
+        <tr>
+            <td>│   └─/proc/sys/fs/binfmt_misc                          binfmt_misc binfmt_misc rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/dev                                                  udev        devtmpfs    rw,nosuid,relatime,size=984476k,nr_inodes=246119,mode=755,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/dev/pts                                            devpts      devpts      rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/dev/shm                                            tmpfs       tmpfs       rw,nosuid,nodev,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/dev/hugepages                                      hugetlbfs   hugetlbfs   rw,relatime,pagesize=2M</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ └─/dev/mqueue                                         mqueue      mqueue      rw,nosuid,nodev,noexec,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>├─/run                                                  tmpfs       tmpfs       rw,nosuid,nodev,noexec,relatime,size=201448k,mode=755,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/run/lock                                           tmpfs       tmpfs       rw,nosuid,nodev,noexec,relatime,size=5120k,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/run/credentials/systemd-sysctl.service             ramfs       ramfs       ro,nosuid,nodev,noexec,relatime,mode=700</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/run/credentials/systemd-sysusers.service           ramfs       ramfs       ro,nosuid,nodev,noexec,relatime,mode=700</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/run/credentials/systemd-tmpfiles-setup-dev.service ramfs       ramfs       ro,nosuid,nodev,noexec,relatime,mode=700</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ ├─/run/credentials/systemd-tmpfiles-setup.service     ramfs       ramfs       ro,nosuid,nodev,noexec,relatime,mode=700</td>
+        </tr>
+
+        
+        <tr>
+            <td>│ └─/run/user/1000                                      tmpfs       tmpfs       rw,nosuid,nodev,relatime,size=201444k,nr_inodes=50361,mode=700,uid=1000,gid=1000,inode64</td>
+        </tr>
+
+        
+        <tr>
+            <td>└─/vagrant                                              vagrant     vboxsf      rw,relatime</td>
+        </tr>
+
+        
+        <tr>
+            <td>  └─/vagrant                                            vagrant     vboxsf      rw,relatime</td>
+        </tr>
+
+        
+    </table>
+
+
+    <!-- ================================================= -->
+    <!-- FAILED SERVICES -->
+    <!-- ================================================= -->
+
+    <h2>Failed Services</h2>
+
+    
+        <p>No failed services detected.</p>
+
+    
+</div>
+
+
+
+</body>
+</html>

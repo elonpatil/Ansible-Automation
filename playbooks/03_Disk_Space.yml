@@ -1,0 +1,19 @@
+---
+- name: Disk space Utillization 
+  hosts: linux
+  gather_facts: true 
+
+  tasks:
+
+  # - name: check the dick space utillization
+  #   ansible.builtin.command: df -h 
+  #   register: disk_result
+  #   changed_when: false
+  
+  # - name: Display teh result of disk space utillization.
+  #   ansible.builtin.debug:
+  #     var: disk_result.stdout
+
+  - name: Display mount_result
+    ansible.builtin.debug:
+      var: mount_result
